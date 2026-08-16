@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "upstox-minute-data-agent"
+version = "0.3.0"
+description = "Full-universe NSE 1-minute research data agent for Upstox"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+dependencies = [
+  "pandas>=2.2,<3",
+  "pyarrow>=16,<22",
+  "requests>=2.32,<3",
+  "python-dotenv>=1.0,<2",
+  "duckdb>=1.1,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+upstox-minute-agent = "upstox_minute_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]
