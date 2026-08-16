@@ -1,0 +1,31 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "upstox-minute-data-agent"
+version = "0.1.0"
+description = "Autonomous Upstox V3 1-minute NSE historical data ingestion agent"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [{name = "HFT Project"}]
+dependencies = [
+  "pandas>=2.2,<3",
+  "pyarrow>=16,<22",
+  "requests>=2.32,<3",
+  "python-dotenv>=1.0,<2",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8,<9"]
+
+[project.scripts]
+upstox-minute-agent = "upstox_minute_agent.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.pytest.ini_options]
+pythonpath = ["src"]
+testpaths = ["tests"]

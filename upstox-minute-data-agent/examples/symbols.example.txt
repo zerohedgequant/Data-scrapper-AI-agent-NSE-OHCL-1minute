@@ -1,0 +1,6 @@
+# Example only. Replace with your research universe.
+RELIANCE
+TCS
+INFY
+HDFCBANK
+ICICIBANK
